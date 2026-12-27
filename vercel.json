@@ -1,5 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": {
+      "root": ".",
+      "framework": "express"
+    },
+    "extractor": {
+      "root": "extractor",
+      "framework": "fastapi"
+    }
+  },
   "functions": {
     "server.js": {
       "maxDuration": 300,
@@ -11,57 +21,60 @@
   },
   "headers": [
     {
+      "key": "Strict-Transport-Security",
+      "value": "max-age=63072000; includeSubDomains; preload"
+    },
+    {
+      "key": "X-Content-Type-Options",
+      "value": "nosniff"
+    },
+    {
+      "key": "Referrer-Policy",
+      "value": "no-referrer"
+    },
+    {
+      "key": "X-Frame-Options",
+      "value": "DENY"
+    },
+    {
+      "key": "Permissions-Policy",
+      "value": "accelerometer=(), autoplay=(), camera=(), clipboard-read=(self), clipboard-write=(self), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
+    },
+    {
+      "key": "Cross-Origin-Opener-Policy",
+      "value": "same-origin"
+    },
+    {
+      "key": "Cross-Origin-Resource-Policy",
+      "value": "same-origin"
+    },
+    {
+      "key": "Origin-Agent-Cluster",
+      "value": "?1"
+    },
+    {
+      "key": "X-DNS-Prefetch-Control",
+      "value": "off"
+    },
+    {
+      "key": "X-Download-Options",
+      "value": "noopen"
+    },
+    {
+      "key": "X-Permitted-Cross-Domain-Policies",
+      "value": "none"
+    },
+    {
+      "key": "X-XSS-Protection",
+      "value": "0"
+    }
+  ],
+  "rewrites": [
+    {
       "source": "/(.*)",
-      "headers": [
-        {
-          "key": "Strict-Transport-Security",
-          "value": "max-age=63072000; includeSubDomains; preload"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "no-referrer"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "Permissions-Policy",
-          "value": "accelerometer=(), autoplay=(), camera=(), clipboard-read=(self), clipboard-write=(self), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
-        },
-        {
-          "key": "Cross-Origin-Opener-Policy",
-          "value": "same-origin"
-        },
-        {
-          "key": "Cross-Origin-Resource-Policy",
-          "value": "same-origin"
-        },
-        {
-          "key": "Origin-Agent-Cluster",
-          "value": "?1"
-        },
-        {
-          "key": "X-DNS-Prefetch-Control",
-          "value": "off"
-        },
-        {
-          "key": "X-Download-Options",
-          "value": "noopen"
-        },
-        {
-          "key": "X-Permitted-Cross-Domain-Policies",
-          "value": "none"
-        },
-        {
-          "key": "X-XSS-Protection",
-          "value": "0"
-        }
-      ]
+      "destination": {
+        "service": "app"
+      }
     }
   ],
   "crons": [
